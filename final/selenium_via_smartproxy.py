@@ -17,6 +17,7 @@ import os
 import platform
 import select
 import socket
+import ssl
 import threading
 import urllib.request
 
@@ -26,7 +27,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 PROXY_HOST = "smartproxy.crawlbase.com"
-PROXY_PORT = 8012
+PROXY_PORT = 8013
 
 
 class LocalProxy:
@@ -76,7 +77,10 @@ class LocalProxy:
             head, rest = data.split(b"\r\n\r\n", 1)
             lines = head.decode("iso-8859-1").split("\r\n")
             method, target, _ = lines[0].split(" ", 2)
-            upstream = socket.create_connection((PROXY_HOST, PROXY_PORT), timeout=45)
+            upstream = ssl.create_default_context().wrap_socket(
+                socket.create_connection((PROXY_HOST, PROXY_PORT), timeout=45),
+                server_hostname=PROXY_HOST,
+            )
             if method.upper() == "CONNECT":
                 upstream.sendall(
                     (

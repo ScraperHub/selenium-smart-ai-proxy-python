@@ -1,6 +1,6 @@
 # Selenium through Crawlbase Smart AI Proxy
 
-Headless Chrome does not accept a username and password in `--proxy-server`. These scripts put the normal Crawlbase token on a local proxy, then point Chrome at that proxy with no credentials in the flag.
+Headless Chrome does not accept a username and password in `--proxy-server`. These scripts put the normal Crawlbase token on a local proxy, then point Chrome at that proxy with no credentials in the flag. The relay opens TLS to `smartproxy.crawlbase.com` on port 8013 and sends the token inside that session.
 
 Tested on Windows with Python 3.13.14, Selenium 4.47.0, and Google Chrome 158.0.8127.108.
 
